@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrueSignal Solutions | AI-Powered Profit Attribution & Signal Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --blue:#0A1628;--blue-light:#0D2545;--blue-dim:#0F3460;--blue-dark:#061020;--blue-deeper:#030A18;
+  --accent:#00C9FF;--accent-light:#A8EDFF;--accent-dim:#009EC8;
+  --accent2:#7B2FFF;--accent2-dim:#5A1FCC;
+  --nav-bg:#030A18;--footer-bg:#010510;
+  --bg-white:#F0F4FB;--bg-light:#E8EEF8;--bg-section:#D8E3F5;--bg-card:#FFFFFF;
+  --card-border:rgba(0,201,255,0.15);--card-border-strong:rgba(0,201,255,0.35);
+  --text-dark:#050F22;--text-mid:#0D2045;--text-muted:#3A5080;--text-light:#6A85B0;--white:#FFFFFF;
+  --nav-h:72px;--max-w:1200px;
+  --font:'Plus Jakarta Sans',sans-serif;--display:'Sora',sans-serif;--mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);--ease-out:cubic-bezier(0,0,0.2,1);
+}
+body{font-family:var(--font);color:var(--text-dark);background:var(--bg-white);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg-light);}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+img{display:block;max-width:100%;}
+.navbar{position:fixed;top:0;left:0;width:100%;height:var(--nav-h);background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,201,255,0.18);z-index:1000;display:flex;align-items:center;padding:0 clamp(16px,5vw,60px);justify-content:space-between;transition:border-color 0.3s;box-shadow:0 2px 24px rgba(3,10,24,0.8);}
+.nav-logo{font-family:var(--display);font-size:18px;font-weight:800;color:var(--white);letter-spacing:-0.3px;display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none;flex-shrink:0;}
+.nav-logo-icon{width:40px;height:40px;background:rgba(0,201,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,201,255,0.25);border:1px solid rgba(0,201,255,0.3);}
+.nav-logo-icon svg{width:22px;height:22px;fill:none;stroke:#00C9FF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-text span{font-size:10px;font-family:var(--mono);font-weight:500;color:rgba(0,201,255,0.8);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li button{background:none;border:none;color:rgba(255,255,255,0.85);font-size:11px;font-weight:600;padding:8px 14px;border-radius:7px;transition:all 0.22s var(--ease);cursor:pointer;font-family:var(--mono);letter-spacing:0.8px;text-transform:uppercase;position:relative;white-space:nowrap;}
+.nav-links li button:hover{color:#fff;background:rgba(0,201,255,0.12);}
+.nav-links li button.active{color:#fff;background:rgba(0,201,255,0.15);}
+.nav-links li button.active::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:14px;height:2px;background:var(--accent);border-radius:2px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-demo-nav{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:var(--blue-deeper);border:none;padding:9px 20px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.22s;font-family:var(--mono);letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 10px rgba(0,201,255,0.3);}
+.btn-demo-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,201,255,0.5);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0;}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;transition:0.3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav{display:none;position:fixed;top:var(--nav-h);left:0;width:100%;background:var(--blue-deeper);backdrop-filter:blur(20px);padding:12px 20px 20px;flex-direction:column;gap:2px;z-index:999;border-bottom:1px solid rgba(0,201,255,0.15);animation:slideDown 0.25s var(--ease-out);}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mobile-nav.open{display:flex;}
+.mobile-nav button{background:none;border:none;color:rgba(255,255,255,0.8);font-size:13px;font-weight:600;padding:13px 12px;border-bottom:1px solid rgba(255,255,255,0.08);cursor:pointer;font-family:var(--mono);text-align:left;text-transform:uppercase;letter-spacing:1px;transition:color 0.2s,background 0.2s;border-radius:6px;}
+.mobile-nav button:hover{color:#fff;background:rgba(0,201,255,0.12);}
+.mobile-nav .mob-cta{margin-top:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:var(--blue-deeper);border:none;padding:13px;border-radius:8px;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:var(--mono);}
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;animation:pgIn 0.35s var(--ease);}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.label-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent-dim);margin-bottom:14px;}
+.label-tag::before{content:'';width:20px;height:1px;background:var(--accent-dim);}
+.label-tag-white{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(0,201,255,0.9);margin-bottom:14px;}
+.label-tag-white::before{content:'';width:20px;height:1px;background:rgba(0,201,255,0.7);}
+.section-h2{font-family:var(--display);font-size:clamp(28px,3.5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-0.8px;margin-bottom:10px;}
+.section-h2.dark{color:var(--text-dark);}.section-h2.white{color:var(--white);}
+.section-divider{width:56px;height:3px;margin:16px 0 28px;border-radius:2px;}
+.divider-blue{background:linear-gradient(90deg,var(--accent),transparent);}
+.divider-white{background:linear-gradient(90deg,rgba(0,201,255,0.8),transparent);}
+.divider-center{margin:16px auto 28px;}
+.para-dark{color:var(--text-mid);line-height:1.85;font-size:17px;}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:var(--blue-deeper);padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:0.8px;text-transform:uppercase;transition:all 0.25s;font-family:var(--mono);border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,201,255,0.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,201,255,0.5);}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--accent-dim);color:var(--blue-dim);padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:0.8px;text-transform:uppercase;transition:all 0.25s;font-family:var(--mono);background:none;cursor:pointer;}
+.btn-secondary:hover{background:rgba(0,201,255,0.08);border-color:var(--accent);}
+.risk-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;}
+.risk-blue{background:rgba(0,201,255,0.1);color:var(--accent-dim);border:1px solid rgba(0,201,255,0.28);}
+.risk-light{background:rgba(123,47,255,0.1);color:var(--accent2-dim);border:1px solid rgba(123,47,255,0.3);}
+.risk-green{background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.hero{background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 40%,#C8D8F088 100%);padding:clamp(60px,10vw,100px) 0 clamp(50px,8vw,80px);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,255,0.07) 0%,transparent 70%);}
+.hero::after{content:'';position:absolute;bottom:-60px;left:10%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(123,47,255,0.05) 0%,transparent 70%);}
+.hero-inner{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,201,255,0.1);border:1px solid rgba(0,201,255,0.3);border-radius:30px;padding:6px 16px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--accent-dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+h1{font-family:var(--display);font-size:clamp(34px,5vw,64px);font-weight:800;line-height:1.06;letter-spacing:-1.5px;color:var(--text-dark);margin-bottom:6px;}
+h1 .cyan{color:var(--accent-dim);}h1 .purple{color:var(--accent2-dim);}
+.hero-rule{width:48px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin:20px 0;}
+.hero-body{font-size:17px;color:var(--text-mid);line-height:1.8;margin-bottom:28px;max-width:540px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-mini-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.hero-mini-card{background:rgba(255,255,255,0.85);border:1px solid rgba(0,201,255,0.2);border-radius:12px;padding:14px 18px;min-width:140px;backdrop-filter:blur(8px);}
+.hero-mini-card strong{display:block;font-family:var(--display);font-size:22px;font-weight:800;color:var(--blue-dark);}
+.hero-mini-card span{font-size:11px;color:var(--text-muted);font-family:var(--mono);}
+.score-card{background:#fff;border-radius:18px;border:1px solid rgba(0,201,255,0.18);padding:24px;box-shadow:0 8px 40px rgba(0,201,255,0.1);}
+.score-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.score-card-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.dashboard-title{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);}
+.live-dot-wrap{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--accent-dim);letter-spacing:1.5px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;}
+.score-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,201,255,0.08);}
+.score-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;flex-shrink:0;}
+.score-icon.blue-bg{background:rgba(0,201,255,0.12);color:var(--accent-dim);}
+.score-icon.light-bg{background:rgba(123,47,255,0.12);color:var(--accent2-dim);}
+.score-icon.green-bg{background:rgba(16,185,129,0.1);color:#059669;}
+.score-lbl{flex:1;font-size:12px;color:var(--text-muted);}
+.score-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px;background:linear-gradient(135deg,rgba(0,201,255,0.08),rgba(123,47,255,0.1));border-radius:12px;border:1px solid rgba(0,201,255,0.15);}
+.score-big-num{font-family:var(--display);font-size:48px;font-weight:800;color:var(--accent-dim);line-height:1;}
+.score-big-info .label{font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big-info .sub{font-size:11px;color:var(--text-muted);margin-top:3px;font-family:var(--mono);}
+.pass-badge{background:var(--accent-dim);color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:6px;display:inline-block;}
+.section-blue{background:linear-gradient(135deg,var(--blue-dark),var(--blue-deeper));padding:clamp(50px,7vw,80px) 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;}
+.stat-card{background:rgba(255,255,255,0.06);border:1px solid rgba(0,201,255,0.15);border-radius:16px;padding:28px 20px;text-align:center;transition:border-color 0.25s;}
+.stat-card:hover{border-color:rgba(0,201,255,0.35);}
+.stat-num{font-family:var(--display);font-size:clamp(28px,4vw,42px);font-weight:800;color:var(--accent);margin-bottom:10px;}
+.stat-lbl{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;}
+.section-light{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.section-alt{background:var(--bg-light);padding:clamp(60px,8vw,96px) 0;}
+.about-hero{background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 50%,#C8D8F088 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.why-card{background:#fff;border:1px solid rgba(0,201,255,0.12);border-radius:18px;padding:28px;transition:border-color 0.25s,box-shadow 0.25s,transform 0.25s;}
+.why-card:hover{border-color:rgba(0,201,255,0.35);box-shadow:0 8px 30px rgba(0,201,255,0.1);transform:translateY(-3px);}
+.why-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(0,201,255,0.1),rgba(123,47,255,0.1));display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid rgba(0,201,255,0.2);}
+.why-icon i{font-size:20px;color:var(--accent-dim);}
+.why-card h4{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:10px;}
+.why-card p{font-size:14px;color:var(--text-muted);line-height:1.75;}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.platform-card{background:#fff;border:1px solid rgba(0,201,255,0.12);border-radius:18px;overflow:hidden;transition:border-color 0.25s,box-shadow 0.25s,transform 0.25s;}
+.platform-card:hover{border-color:rgba(0,201,255,0.35);box-shadow:0 8px 30px rgba(0,201,255,0.12);transform:translateY(-3px);}
+.platform-img-wrap{width:100%;height:180px;overflow:hidden;background:linear-gradient(135deg,rgba(0,201,255,0.08),rgba(123,47,255,0.08));display:flex;align-items:center;justify-content:center;}
+.platform-card .inner{padding:22px;}
+.element-badge{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-dim);margin-bottom:10px;}
+.platform-card h3{font-family:var(--display);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:10px;}
+.platform-card p{font-size:13px;color:var(--text-muted);line-height:1.7;}
+.more-text{display:none;font-size:13px;color:var(--text-muted);line-height:1.7;margin-top:10px;}
+.platform-card.open .more-text{display:block;}
+.expand-btn{margin-top:14px;background:none;border:1px solid rgba(0,201,255,0.25);color:var(--accent-dim);padding:7px 16px;border-radius:7px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.expand-btn:hover{background:rgba(0,201,255,0.08);border-color:var(--accent);}
+.comp-table-wrap{overflow-x:auto;margin-top:32px;}
+.comp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.comp-table th{background:var(--blue-dark);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:14px 16px;text-align:left;white-space:nowrap;}
+.comp-table th:first-child{border-radius:10px 0 0 0;}.comp-table th:last-child{border-radius:0 10px 0 0;}
+.comp-table td{padding:12px 16px;border-bottom:1px solid rgba(0,201,255,0.08);color:var(--text-mid);}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table tr:nth-child(even){background:rgba(0,201,255,0.03);}
+.comp-table .yes{color:#059669;font-weight:700;}.comp-table .no{color:#DC2626;}
+.highlight-col{background:rgba(0,201,255,0.06)!important;font-weight:600;}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;}
+.chart-card{background:#fff;border:1px solid rgba(0,201,255,0.12);border-radius:16px;padding:28px;}
+.chart-card h4{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:6px;}
+.chart-card p{font-size:12px;color:var(--text-muted);margin-bottom:20px;line-height:1.6;}
+.chart-wrap{height:240px;position:relative;}
+.process-step{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center;padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid rgba(0,201,255,0.1);}
+.process-step:last-child{border-bottom:none;}
+.step-num{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-dim);margin-bottom:12px;}
+.step-h3{font-family:var(--display);font-size:clamp(20px,2.5vw,28px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.25;}
+.step-p{font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:14px;}
+.step-img{border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(0,201,255,0.08),rgba(123,47,255,0.08));min-height:260px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,201,255,0.12);}
+.step-img-placeholder{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px;text-align:center;}
+.step-img-placeholder i{font-size:56px;color:var(--accent);opacity:0.5;}
+.step-img-placeholder span{font-family:var(--mono);font-size:11px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.price-card{background:#fff;border:1px solid rgba(0,201,255,0.15);border-radius:20px;padding:32px;transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;position:relative;}
+.price-card:hover{border-color:rgba(0,201,255,0.4);box-shadow:0 12px 40px rgba(0,201,255,0.12);transform:translateY(-4px);}
+.price-card.featured{border:2px solid var(--accent);box-shadow:0 8px 40px rgba(0,201,255,0.18);}
+.price-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--blue-dim),var(--accent2-dim));color:#fff;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 16px;border-radius:20px;white-space:nowrap;}
+.price-tier{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-dim);margin-bottom:8px;}
+.price-name{font-family:var(--display);font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:8px;}
+.price-num{font-family:var(--display);font-size:42px;font-weight:800;color:var(--blue-dark);line-height:1;margin:16px 0 4px;}
+.price-num span{font-size:16px;font-weight:600;color:var(--text-muted);}
+.price-period{font-family:var(--mono);font-size:10px;color:var(--text-muted);letter-spacing:1px;margin-bottom:24px;}
+.price-rule{height:1px;background:rgba(0,201,255,0.1);margin-bottom:20px;}
+.price-feature{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-mid);margin-bottom:12px;line-height:1.5;}
+.price-feature i{color:var(--accent-dim);margin-top:2px;flex-shrink:0;}
+.faq-wrap{display:flex;flex-direction:column;gap:12px;}
+.faq-item{background:#fff;border:1px solid rgba(0,201,255,0.12);border-radius:14px;overflow:hidden;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;gap:20px;transition:background 0.2s;}
+.faq-q:hover{background:rgba(0,201,255,0.04);}
+.faq-q h4{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text-dark);flex:1;line-height:1.35;}
+.faq-icon{font-size:22px;font-weight:300;color:var(--accent);transition:transform 0.3s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 24px 20px;font-size:14px;color:var(--text-mid);line-height:1.8;border-top:1px solid rgba(0,201,255,0.08);padding-top:16px;}
+.faq-item.open .faq-a{display:block;}
+.contact-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;margin-top:0;}
+.contact-form{background:#fff;border:1px solid rgba(0,201,255,0.15);border-radius:20px;padding:clamp(28px,4vw,40px);}
+.contact-form h3{font-family:var(--display);font-size:24px;font-weight:800;color:var(--text-dark);margin-bottom:8px;}
+.contact-form p{font-size:15px;color:var(--text-muted);margin-bottom:28px;line-height:1.6;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-dim);margin-bottom:8px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid rgba(0,201,255,0.2);border-radius:10px;font-family:var(--font);font-size:14px;color:var(--text-dark);background:#fff;transition:border-color 0.2s,box-shadow 0.2s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,201,255,0.1);}
+.form-group textarea{height:120px;resize:vertical;}
+.contact-info{padding:clamp(20px,3vw,36px) 0;}
+.contact-info h3{font-family:var(--display);font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:12px;}
+.contact-info>p{font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:28px;}
+.contact-detail{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+.contact-detail .icon{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,rgba(0,201,255,0.1),rgba(123,47,255,0.1));display:flex;align-items:center;justify-content:center;color:var(--accent-dim);font-size:16px;}
+.contact-detail .text strong{display:block;font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:2px;}
+.contact-detail .text span{font-size:13px;color:var(--text-muted);}
+footer{background:var(--footer-bg);padding:clamp(50px,7vw,80px) 0 32px;}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.footer-brand{font-family:var(--display);font-size:22px;font-weight:800;color:#fff;margin-bottom:12px;}
+.footer-brand span{color:var(--accent);}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:20px;}
+.footer-badges{display:flex;flex-wrap:wrap;gap:8px;}
+.footer-badge{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;background:rgba(0,201,255,0.1);color:rgba(0,201,255,0.8);border:1px solid rgba(0,201,255,0.2);}
+.footer-col-title{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,201,255,0.7);margin-bottom:16px;}
+.footer-col{display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;cursor:pointer;}
+.footer-col a:hover{color:var(--accent);}
+.footer-bottom-bar{border-top:1px solid rgba(255,255,255,0.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom-bar p{font-size:12px;color:rgba(255,255,255,0.4);font-family:var(--mono);}
+.footer-bottom-bar p span{color:var(--accent);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-bottom-links a:hover{color:var(--accent);}
+.impact-strip{background:linear-gradient(135deg,var(--blue-dark),var(--blue-deeper));padding:clamp(50px,7vw,80px) 0;}
+.impact-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px;}
+.impact-card{background:rgba(255,255,255,0.05);border:1px solid rgba(0,201,255,0.15);border-radius:14px;padding:20px 12px;text-align:center;transition:border-color 0.2s;}
+.impact-card:hover{border-color:rgba(0,201,255,0.4);}
+.impact-num{font-family:var(--display);font-size:clamp(20px,3vw,30px);font-weight:800;color:var(--accent);margin-bottom:8px;}
+.impact-lbl{font-size:11px;color:rgba(255,255,255,0.7);line-height:1.5;}
+.industries-strip{background:var(--bg-white);padding:clamp(50px,7vw,80px) 0;}
+.ind-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px;}
+.ind-card{background:#fff;border:1px solid rgba(0,201,255,0.12);border-radius:14px;padding:20px 12px;text-align:center;transition:border-color 0.25s,box-shadow 0.25s;}
+.ind-card:hover{border-color:rgba(0,201,255,0.4);box-shadow:0 6px 20px rgba(0,201,255,0.08);}
+.ind-card i{font-size:26px;color:var(--accent-dim);margin-bottom:10px;display:block;}
+.ind-card span{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--text-muted);}
+.core-caps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.vision-mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;}
+.one-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.founder-card{display:grid;grid-template-columns:280px 1fr;background:#fff;border:1px solid rgba(0,201,255,0.15);border-radius:20px;overflow:hidden;box-shadow:0 8px 40px rgba(0,201,255,0.08);max-width:900px;}
+.founder-img-side{background:linear-gradient(160deg,var(--blue-dark),var(--blue-dim));padding:40px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.founder-avatar{width:100px;height:100px;border-radius:50%;background:rgba(0,201,255,0.15);border:2px solid rgba(0,201,255,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden;}
+.founder-name{font-family:var(--display);font-size:18px;font-weight:800;color:#fff;margin-bottom:4px;}
+.founder-title{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(0,201,255,0.7);margin-bottom:16px;}
+.founder-quote{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;font-style:italic;}
+.founder-content{padding:clamp(24px,3vw,40px);}
+.founder-content h3{font-family:var(--display);font-size:20px;font-weight:800;color:var(--text-dark);margin-bottom:16px;}
+.founder-content p{font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:14px;}
+.founder-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.ftag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.5px;padding:5px 12px;border-radius:20px;background:rgba(0,201,255,0.08);color:var(--accent-dim);border:1px solid rgba(0,201,255,0.2);}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}.score-card{display:none;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .platform-grid,.core-caps-grid{grid-template-columns:repeat(2,1fr);gap:20px;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .vision-mission-grid{grid-template-columns:1fr;gap:20px;}
+  .one-time-grid{grid-template-columns:1fr;gap:20px;}
+  .charts-grid{grid-template-columns:1fr;}
+  .process-step{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .founder-card{grid-template-columns:1fr;max-width:500px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .impact-grid{grid-template-columns:repeat(3,1fr);}
+  .ind-grid{grid-template-columns:repeat(3,1fr);}
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .hero-mini-stats{gap:10px;}.hero-mini-card{min-width:120px;padding:12px 14px;}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .platform-grid,.core-caps-grid{grid-template-columns:1fr;gap:16px;}
+  .why-grid{grid-template-columns:1fr;gap:16px;}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .ind-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;gap:10px;}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center;padding:13px 18px;font-size:11px;}
+}
+@media(max-width:480px){
+  :root{--nav-h:60px;}
+  .nav-logo-icon{width:34px;height:34px;}
+  .nav-logo-text span{display:none;}
+  h1{font-size:clamp(26px,8vw,38px);letter-spacing:-0.5px;}
+  .hero{padding:32px 0 28px;}.hero-badge{font-size:9px;padding:5px 12px;}
+  .hero-body{font-size:14px;line-height:1.7;}
+  .stats-grid{grid-template-columns:1fr;}.pricing-grid{grid-template-columns:1fr;}
+  .founder-card{max-width:100%;}.founder-img-side{padding:30px 20px;}.founder-content{padding:24px 20px;}
+  .section-h2{font-size:clamp(22px,6vw,32px);}.contact-form{padding:20px;}
+  footer{padding:36px 0 24px;}.footer-grid{gap:24px;margin-bottom:32px;}
+  .impact-grid{grid-template-columns:1fr 1fr;}.ind-grid{grid-template-columns:1fr 1fr;}
+  .faq-q{padding:16px 18px;}.faq-q h4{font-size:14px;}
+  .comp-table th{font-size:9px;padding:10px;}.comp-table td{padding:10px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" onclick="showPage('home')" href="#">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+    <div class="nav-logo-text">TrueSignal<span>Detect · Filter · Act</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><button id="nav-home" class="active" onclick="showPage('home')">Home</button></li>
+    <li><button id="nav-about" onclick="showPage('about')">About</button></li>
+    <li><button id="nav-platform" onclick="showPage('platform')">Platform</button></li>
+    <li><button id="nav-market" onclick="showPage('market')">Market</button></li>
+    <li><button id="nav-process" onclick="showPage('process')">How It Works</button></li>
+    <li><button id="nav-pricing" onclick="showPage('pricing')">Pricing</button></li>
+    <li><button id="nav-faq" onclick="showPage('faq')">FAQ</button></li>
+    <li><button id="nav-contact" onclick="showPage('contact')">Contact</button></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-demo-nav" onclick="showPage('contact')">Book a Demo</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobile()">Home</button>
+  <button onclick="showPage('about');closeMobile()">About</button>
+  <button onclick="showPage('platform');closeMobile()">Platform</button>
+  <button onclick="showPage('market');closeMobile()">Market</button>
+  <button onclick="showPage('process');closeMobile()">How It Works</button>
+  <button onclick="showPage('pricing');closeMobile()">Pricing</button>
+  <button onclick="showPage('faq');closeMobile()">FAQ</button>
+  <button onclick="showPage('contact');closeMobile()">Contact</button>
+  <button class="mob-cta" onclick="showPage('contact');closeMobile()">Book a Demo →</button>
+</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span class="hero-badge-dot"></span>UK E-commerce Intelligence · 2026</div>
+        <h1>Cut the <span class="cyan">Noise.</span><br>Find the <span class="purple">Signal.</span></h1>
+        <div class="hero-rule"></div>
+        <p class="hero-body">TrueSignal is an AI-powered, profit-centric marketing attribution and financial intelligence platform for UK e-commerce brands. We transform fragmented tracking data into measurable "Profit DNA"  bridging the gap between ad-spend and bank-settled net revenue in real time.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('contact')">Book a Platform Demo</button>
+          <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+        </div>
+        <div class="hero-mini-stats">
+          <div class="hero-mini-card"><strong>90%+</strong><span>Signal Accuracy</span></div>
+          <div class="hero-mini-card"><strong>60%+</strong><span>Faster Decisions</span></div>
+          <div class="hero-mini-card"><strong>3X+</strong><span>Business Impact</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="score-card">
+          <div class="score-card-top">
+            <div><div class="score-card-label">TrueSignal · Live Profit Attribution Engine</div><h3 class="dashboard-title">Net-Profit Attribution Dashboard</h3></div>
+            <div class="live-dot-wrap"><span class="live-dot"></span>LIVE</div>
+          </div>
+          <div class="score-row"><div class="score-icon blue-bg">SIG</div><span class="score-lbl">Server-Side Signal Recovery</span><span class="score-val">+32% Recovered ✓</span></div>
+          <div class="score-row"><div class="score-icon green-bg">NPR</div><span class="score-lbl">Net-Profit ROAS (Post-Returns)</span><span class="score-val">3.8x True ROAS ✓</span></div>
+          <div class="score-row"><div class="score-icon light-bg">RET</div><span class="score-lbl">Return-Weighted Attribution</span><span class="score-val">Provisional · Locked</span></div>
+          <div class="score-row"><div class="score-icon blue-bg">AI</div><span class="score-lbl">AI Conversation Agent</span><span class="score-val">4.2x Higher Engagement</span></div>
+          <div class="score-row"><div class="score-icon green-bg">CAC</div><span class="score-lbl">Cost-Per-Acquisition</span><span class="score-val">↓14% Optimised</span></div>
+          <div class="score-big">
+            <div class="score-big-num">22%</div>
+            <div class="score-big-info"><div class="label">Capital Efficiency Gain</div><div class="sub">Pilot average · UK D2C brands</div><span class="pass-badge" style="margin-top:8px;">TRUE SIGNAL</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-blue">
+    <div class="container">
+      <div class="label-tag-white">Impact That Matters</div>
+      <h2 class="section-h2 white">Proven Results Across UK D2C Brands</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">90%+</div><div class="stat-lbl">Signal Accuracy · High precision in what matters most to your profitability</div></div>
+        <div class="stat-card"><div class="stat-num">60%+</div><div class="stat-lbl">Faster Decisions · Accelerate time to insight and profitable action</div></div>
+        <div class="stat-card"><div class="stat-num">85%</div><div class="stat-lbl">Noise Reduction · Remove return-signal clutter, focus on true profit signals</div></div>
+        <div class="stat-card"><div class="stat-num">3X+</div><div class="stat-lbl">Business Impact · Better outcomes, measurable growth, sustainable margins</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="industries-strip">
+    <div class="container">
+      <div class="label-tag" style="justify-content:center;">UK D2C Sectors Served</div>
+      <h2 class="section-h2 dark" style="text-align:center;">Built for the UK's Fastest-Growing<br>E-commerce Segments</h2>
+      <div class="section-divider divider-center divider-blue"></div>
+      <div class="ind-grid">
+        <div class="ind-card"><i class="fas fa-tshirt"></i><span>Fashion &amp; Apparel</span></div>
+        <div class="ind-card"><i class="fas fa-spa"></i><span>Health &amp; Beauty</span></div>
+        <div class="ind-card"><i class="fas fa-mobile-alt"></i><span>Electronics</span></div>
+        <div class="ind-card"><i class="fas fa-box"></i><span>Subscription Boxes</span></div>
+        <div class="ind-card"><i class="fas fa-home"></i><span>Home &amp; Living</span></div>
+        <div class="ind-card"><i class="fas fa-store"></i><span>D2C Scale-ups</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="label-tag">Why TrueSignal</div>
+      <h2 class="section-h2 dark">The Attribution Intelligence Gap is<br>Costing UK Brands Millions</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon"><i class="fas fa-wave-square"></i></div><h4>Net-Profit Attribution Engine</h4><p>Unlike competitors that stop at the pixel fire, TrueSignal holds attribution in a "provisional state" during the 14–30 day return window  recalibrating only when revenue is truly locked in and bank-settled.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-robot"></i></div><h4>AI Post-Purchase Conversation Agent</h4><p>Replace low-response static surveys with an LLM-powered 60–90 second natural language interview capturing "ground truth" attribution data  achieving 3–5x higher engagement than traditional forms.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-server"></i></div><h4>Server-Side Signal Recovery</h4><p>Recover 30–40% of conversion data lost to Apple ITP, Google Consent Mode v2, and iOS 17+ tracking protection through our privacy-native CAPI integration layer built for UK SMEs.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-chart-line"></i></div><h4>Live Ad-Level P&amp;L Dashboard</h4><p>See your True ROAS inclusive of COGS, shipping, and return overheads. Stop scaling campaigns that look profitable on dashboards but bleed your bank account due to untracked return rates.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><h4>UK GDPR Privacy-Native</h4><p>Fully compliant with ICO, GDPR, and the UK Data Use and Access Act (2025). Server-side tracking ensures you maintain signal accuracy without compromising customer privacy or consent.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-dna"></i></div><h4>Profit DNA Benchmarking</h4><p>The Global Signal Network (GSN) allows UK D2C brands to benchmark their Net-ROAS against anonymised regional industry standards  without exposing sensitive private business data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-strip">
+    <div class="container">
+      <div class="label-tag-white">Market Reality</div>
+      <h2 class="section-h2 white">The UK E-commerce Signal Crisis</h2>
+      <div class="section-divider divider-white"></div>
+      <div class="impact-grid">
+        <div class="impact-card"><div class="impact-num">£3.2B</div><div class="impact-lbl">Annual wasted ad spend for UK brands due to signal loss</div></div>
+        <div class="impact-card"><div class="impact-num">40%</div><div class="impact-lbl">Conversion data lost to iOS 17+ and privacy regulations</div></div>
+        <div class="impact-card"><div class="impact-num">35%</div><div class="impact-lbl">Average return rate in UK fashion &amp; apparel sector</div></div>
+        <div class="impact-card"><div class="impact-num">47%</div><div class="impact-lbl">Marketing spend wasted on mismatched audiences annually</div></div>
+        <div class="impact-card"><div class="impact-num">27%</div><div class="impact-lbl">YoY rise in Customer Acquisition Costs across UK D2C</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="container">
+      <div class="label-tag">About TrueSignal</div>
+      <h2 class="section-h2 dark">Built by a Performance Marketing Expert<br><span style="color:var(--accent-dim);">Who Lived the Attribution Crisis Firsthand.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">TrueSignal is a UK-based AI SaaS startup developing an affordable, profit-centric marketing attribution platform for e-commerce brands. Founded by Ashutosh Tiwari  a performance marketing specialist with 8+ years managing over $12M in annual ad spend  the platform directly addresses the "Attribution Intelligence Gap" devastating UK D2C SMEs.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Get in Touch</button>
+        <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Vision &amp; Mission</div>
+      <h2 class="section-h2 dark">The Global Gold Standard for<br>Profit-First Analytics.</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="why-grid vision-mission-grid">
+        <div class="why-card"><div class="why-icon"><i class="fas fa-eye"></i></div><h4>Our Vision</h4><p>To become the global gold standard for "Profit-First Analytics," fostering a future in which e-commerce teams operate with total financial transparency, consistent cross-channel reliability, and sustainable, data-driven growth that prioritises net profit over gross revenue vanity metrics.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-bullseye"></i></div><h4>Our Mission</h4><p>To enable UK-based e-commerce brands to capture, validate, and scale their marketing investments by leveraging "TrueSignal" to achieve profit-centric attribution, eliminate signal loss from privacy regulations, and protect bottom-line margins through real-time return and churn intelligence.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-alt">
+    <div class="container">
+      <div class="label-tag">Core Values</div>
+      <h2 class="section-h2 dark">What Drives Everything We Build</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon"><i class="fas fa-lightbulb"></i></div><h4>Innovation</h4><p>Continuous advancement of TrueSignal attribution algorithms to neutralise the impact of privacy-first tracking shifts and cookie deprecation  ensuring our signal recovery never stands still.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-crosshairs"></i></div><h4>Accuracy</h4><p>A rigorous commitment to "Net-Profit Integrity"  ensuring every data point reflects actual settled revenue rather than volatile gross checkout figures that mislead marketing decisions.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-search"></i></div><h4>Transparency</h4><p>Empowering e-commerce founders with an unshakeable "Single Source of Truth" that eliminates the over-reporting bias of walled-garden ad platforms like Meta and Google Ads.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-bolt"></i></div><h4>Efficiency</h4><p>Streamlining complex multi-channel data into high-velocity insights through an intuitive AI-driven interface that replaces 4.3 hours of weekly manual reporting per marketing employee.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-rocket"></i></div><h4>Empowerment</h4><p>Equipping UK D2C entrepreneurs with the financial foresight to scale sustainably  prioritising long-term profitability over vanity growth metrics that mask the true cost of returns.</p></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-leaf"></i></div><h4>Sustainability</h4><p>Reducing UK e-commerce digital waste by 15–25% per brand by identifying high-return customer profiles and eliminating "zombie traffic" that drives unnecessary reverse logistics carbon costs.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Founder Fit</div>
+      <h2 class="section-h2 dark">Ashutosh Tiwari · Founder &amp; CEO</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="founder-card">
+        <div class="founder-img-side">
+          <div class="founder-avatar"><i class="fas fa-user" style="font-size:48px;color:rgba(0,201,255,0.6);margin-top:16px;"></i></div>
+          <div class="founder-name">Ashutosh Tiwari</div>
+          <div class="founder-title">Founder &amp; CEO · TrueSignal</div>
+          <p class="founder-quote">"In a world full of noise, TrueSignal delivers clarity  turning complex data into precise, actionable intelligence."</p>
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;align-items:center;">
+            <span class="footer-badge">8+ Yrs Performance Marketing</span>
+            <span class="footer-badge">$12M+ Ad Spend Managed</span>
+            <span class="footer-badge">GA4 · Meta Blueprint · GTM</span>
+          </div>
+        </div>
+        <div class="founder-content">
+          <h3>Engineering Rigour Meets $12M Ad-Spend Mastery</h3>
+          <p>Ashutosh Tiwari possesses over 8 years of deep technical experience in SEM/SMM, advanced attribution modelling, and the strategic management of significant capital. His career trajectory  managing over $12M in annual ad spend across global markets  demonstrates a clear transition from reactive campaign management to pioneering profit-centric analytics.</p>
+          <p>The concept for TrueSignal was born in the "trenches" of high-volume D2C scaling. While serving as a Performance Marketing Manager for RENEE Cosmetics, Ashutosh successfully scaled ad spend from $300K to over $1M per month, doubling revenue to $2.5M/month. It was during this period that he identified the critical disconnect: platforms reported record ROAS while "Net-Contribution" was being eroded by high return rates and signal loss.</p>
+          <p>His B.Tech in Electrical Engineering provides the mathematical and logical foundation required to oversee complex data pipelines, while his advanced certifications in GA4, Google Tag Manager, and Meta Blueprint ensure TrueSignal's Signal Recovery Forensics Engine is built on a deterministic, privacy-native foundation rather than fragile browser-side cookies.</p>
+          <div class="founder-tags">
+            <span class="ftag">Performance Marketing</span>
+            <span class="ftag">GA4 Certified</span>
+            <span class="ftag">Meta Blueprint</span>
+            <span class="ftag">Google Tag Manager</span>
+            <span class="ftag">Attribution Modelling</span>
+            <span class="ftag">UK E-commerce</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PLATFORM PAGE -->
+<div class="page" id="page-platform">
+  <section style="background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 50%,#C8D8F088 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">The Platform</div>
+      <h2 class="section-h2 dark">Complete AI-Powered Profit Attribution<br><span style="color:var(--accent-dim);">&amp; Signal Intelligence Platform.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">TrueSignal unifies Server-Side Signal Recovery, Net-Profit Attribution, AI Post-Purchase Conversations, Return Forensics, Live P&amp;L Dashboards, and Privacy-Native Tracking into one closed-loop "Conversion-to-Contribution" platform  purpose-built for UK D2C SME brands in fashion, beauty, and electronics.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request Demo →</button>
+        <button class="btn-secondary" onclick="showPage('pricing')">View Pricing</button>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Core Platform Modules</div>
+      <h2 class="section-h2 dark">Six Engines. One Adaptive Profit Intelligence System.</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="platform-grid core-caps-grid">
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="padding:0;"><img src="true1.jpg" alt="Net-Profit Signal Validation" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="inner"><div class="element-badge">Module 01</div><h3>Net-Profit Signal Validation (NPSV)</h3><p>Holds attribution in a "provisional state" during the 14–30 day UK statutory return window, recalibrating ad-platform signals only against locked-in, bank-settled net revenue.</p><div class="more-text">The NPSV engine syncs server-side data with actual return webhooks from Royal Mail, Evri, and DPD. When a return label is scanned, attributed revenue is automatically "clawed back"  preventing campaigns from scaling on false positive ROAS numbers that ignore the £27B UK returns bill.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="padding:0;"><img src="true2.jpg" alt="AI Conversation Agent" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="inner"><div class="element-badge">Module 02</div><h3>AI Post-Purchase Conversation Agent (APCA)</h3><p>An LLM-powered natural language interface replacing static surveys with 60–90 second post-checkout conversations  achieving 3–5x higher engagement to capture "ground truth" attribution data.</p><div class="more-text">Unlike 1-question surveys with &lt;5% response rates, the APCA captures "Dark Social" signals that pixels cannot track (e.g., "I saw it on a WhatsApp influencer story"). This qualitative data feeds directly into the attribution model, enriching multi-touch journey maps with real customer intent data.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="padding:0;"><img src="true3.jpg" alt="Signal Recovery Forensics Engine" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="inner"><div class="element-badge">Module 03</div><h3>Signal Recovery Forensics Engine (SRFE)</h3><p>Automatically diagnoses "dark funnel" gaps by analysing the delta between server-side logs and browser-side pixel failures caused by iOS 17+ or Google Consent Mode v2.</p><div class="more-text">The SRFE identifies in real-time how a tracking break or high-return SKU is impacting your actual P&amp;L. It predicts "Return Traps"  ads that look statistically significant but consistently drive high return rates  enabling automated intervention before a logic break becomes a cash-flow failure.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="padding:0;"><img src="true4.jpg" alt="Return-Weighted Signal Recalibrator" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="inner"><div class="element-badge">Module 04</div><h3>Return-Weighted Signal Recalibrator (RWSR)</h3><p>Uses machine learning to identify and "fingerprint" patterns of high-return ad traffic, automatically de-scaling campaigns that drive gross revenue but net loss across UK SKUs.</p><div class="more-text">The RWSR evaluates SKU-level return rates against original campaign data, identifying the specific audience profiles and creative combinations that consistently result in returned orders. This protects brands from the "Gross Revenue Mirage" where a 4x platform ROAS actually produces a negative net contribution after returns.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="padding:0;"><img src="true5.jpg" alt="Live Ad-Level P&L Dashboard" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="inner"><div class="element-badge">Module 05</div><h3>Live Ad-Level P&amp;L Dashboard</h3><p>Comprehensive real-time financial view inclusive of COGS, shipping overheads, return processing costs, and refunds  giving founders their True ROAS at every campaign and creative level.</p><div class="more-text">The dashboard links specific ad creative interventions to financial P&amp;L impact, providing founders with the same level of "Marketing Intelligence" used by global enterprise retailers. Instead of seeing what you sold, you see what you kept  the critical difference between a thriving D2C brand and one heading toward cash-flow failure.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="padding:0;"><img src="true6.jpg" alt="Global Signal Network" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="inner"><div class="element-badge">Module 06</div><h3>Global Signal Network (GSN)</h3><p>A federated learning architecture enabling anonymised "Profit DNA" benchmarking across UK D2C firms  allowing SMEs to compare their Net-ROAS against regional industry standards without sharing private data.</p><div class="more-text">The GSN uses federated learning so insights gained from high-retention beauty brands in London can improve bidding strategies for startup apparel brands in Birmingham. This collective intelligence ecosystem creates a network effect that strengthens as TrueSignal's UK client base grows  a competitive moat no new entrant can quickly replicate.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-alt">
+    <div class="container">
+      <div class="label-tag">Competitor Analysis</div>
+      <h2 class="section-h2 dark">Why Competitors Cannot Replicate TrueSignal</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:700px;margin-bottom:0;">TrueSignal combines net-profit attribution, privacy-native server-side tracking, AI qualitative ground truth, and UK-specific return forensics into one integrated SME-focused platform  capabilities that siloed competitors simply don't offer at any price point.</p>
+      <div class="comp-table-wrap">
+        <table class="comp-table">
+          <thead><tr><th>Feature / Capability</th><th>Meta/Google Ads</th><th>Triple Whale / Northbeam</th><th>GA4 / Mixpanel</th><th>TrueSignal (Proposed)</th></tr></thead>
+          <tbody>
+            <tr><td>Net-Profit Attribution (Post-Return)</td><td class="no">No (Gross Only)</td><td class="no">Limited (Mostly Gross)</td><td class="no">No</td><td class="yes highlight-col">✓ Automatic Recalibration</td></tr>
+            <tr><td>Server-Side Signal Recovery (CAPI)</td><td class="no">Native Only</td><td class="no">Yes (Third-Party)</td><td class="no">Complex Setup</td><td class="yes highlight-col">✓ Integrated Privacy Layer</td></tr>
+            <tr><td>AI-Driven Qualitative Ground Truth</td><td class="no">No</td><td class="no">No (Static Surveys)</td><td class="no">No</td><td class="yes highlight-col">✓ LLM Conversation Agent</td></tr>
+            <tr><td>Multi-Source Return Aggregation</td><td class="no">No</td><td class="no">Manual/Limited</td><td class="no">No</td><td class="yes highlight-col">✓ Real-time Webhook Sync</td></tr>
+            <tr><td>Live Ad-Level P&amp;L (Inc. COGS/Ship)</td><td class="no">No</td><td class="no">Limited</td><td class="no">No</td><td class="yes highlight-col">✓ Comprehensive Financials</td></tr>
+            <tr><td>Privacy-Native (Consent Mode v2)</td><td class="no">Platform Specific</td><td class="no">Third-Party Dependent</td><td class="no">High Complexity</td><td class="yes highlight-col">✓ UK Compliance Built-in</td></tr>
+            <tr><td>"Signal Equity" Analytics</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Intent to Profit Assets</td></tr>
+            <tr><td>Target Customer Segment</td><td>Global Advertisers</td><td>Shopify Brands</td><td>General Enterprise</td><td class="highlight-col">UK D2C SME Founders</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MARKET PAGE -->
+<div class="page" id="page-market">
+  <section style="background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 50%,#C8D8F088 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Market Analysis</div>
+      <h2 class="section-h2 dark">A $13.8B Global Attribution Market.<br><span style="color:var(--accent-dim);">TrueSignal Targets the Underserved UK D2C Niche.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">The global marketing attribution software market was valued at USD 4.2 billion in 2024 and is forecast to reach USD 13.8 billion by 2032 at 15.5% CAGR. The UK digital advertising market reached £29.6 billion in 2023, yet an estimated £3.5 billion is wasted annually by UK SMEs due to the "Attribution Intelligence Gap." TrueSignal targets approximately 6,000–7,000 high-frequency UK D2C retail brands across London, Manchester, and the South East.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request Demo →</button>
+        <button class="btn-secondary" onclick="showPage('pricing')">View Pricing</button>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Market Data &amp; Intelligence</div>
+      <h2 class="section-h2 dark">The Numbers Behind the Opportunity</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="charts-grid">
+        <div class="chart-card"><h4>TrueSignal Market by Sector (UK D2C Brands)</h4><p>Target addressable market across UK D2C sectors requiring profit-centric attribution intelligence</p><div class="chart-wrap"><canvas id="chartSector"></canvas></div></div>
+        <div class="chart-card"><h4>Key Pain Points · UK E-commerce Brands</h4><p>Primary attribution challenges driving demand for TrueSignal (182-respondent survey, 2025)</p><div class="chart-wrap"><canvas id="chartRootCause"></canvas></div></div>
+        <div class="chart-card"><h4>TrueSignal vs Existing Solutions · Capability Radar</h4><p>Platform capability comparison across key profit attribution dimensions for UK D2C SMEs</p><div class="chart-wrap"><canvas id="chartRadar"></canvas></div></div>
+        <div class="chart-card"><h4>Global Attribution Software Market Growth 2024–2032</h4><p>Global market size (USD B) + UK SME profit-attribution adoption trajectory (%)</p><div class="chart-wrap"><canvas id="chartGrowth"></canvas></div></div>
+      </div>
+      <div class="charts-grid" style="grid-template-columns:1fr;margin-top:32px;">
+        <div class="chart-card"><h4>TrueSignal vs Market Alternatives · Feature Comparison</h4><p>Capability scores across key profit attribution dimensions (out of 100 points)</p><div class="chart-wrap"><canvas id="chartPerf"></canvas></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-blue">
+    <div class="container">
+      <div class="label-tag-white">3-Year Financial Projections</div>
+      <h2 class="section-h2 white">Conservative, Bottom-Up Revenue Trajectory</h2>
+      <div class="section-divider divider-white"></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">£67K</div><div class="stat-lbl">Year 1 Revenue · 75 active UK D2C brands · Pilot conversions · SaaS + Setup fees</div></div>
+        <div class="stat-card"><div class="stat-num">£330K</div><div class="stat-lbl">Year 2 Revenue · 100+ brands · Recurring SaaS majority · Net profitable from Year 2</div></div>
+        <div class="stat-card"><div class="stat-num">£669K</div><div class="stat-lbl">Year 3 Revenue · 200+ UK brands · Early EU expansion · 30% net profit margin target</div></div>
+        <div class="stat-card"><div class="stat-num">15+</div><div class="stat-lbl">High-skilled UK-based jobs in data science and AI engineering created by Year 5</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROCESS PAGE -->
+<div class="page" id="page-process">
+  <section style="background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 50%,#C8D8F088 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">How It Works</div>
+      <h2 class="section-h2 dark">From Gross Revenue Guesswork<br>to <span style="color:var(--accent-dim);">Net-Profit Precision Intelligence</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">TrueSignal operates as a closed-loop "Conversion-to-Contribution" lifecycle  capturing, filtering, validating, and recalibrating every marketing signal against actual settled net revenue. Each phase replaces a specific measurement gap that currently costs UK D2C brands millions in wasted ad spend and invisible return losses.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request a Demo →</button>
+        <button class="btn-secondary" onclick="showPage('platform')">Explore Capabilities</button>
+      </div>
+    </div>
+  </section>
+  <section class="section-light" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="label-tag">The 6-Phase TrueSignal Attribution Lifecycle</div>
+      <h2 class="section-h2 dark">A Complete Profit Intelligence Loop  Not Just Another Dashboard</h2>
+      <div class="section-divider divider-blue"></div>
+
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 01 · Capture</div>
+          <h3 class="step-h3">Ingest High-Volume, Multi-Source Data Streams in Real Time</h3>
+          <p class="step-p">TrueSignal begins with server-side CAPI integration, establishing a privacy-native data pipeline between your ad platforms (Meta, Google, TikTok) and your Shopify store. Unlike browser-based pixels that miss 30–40% of conversions, server-side tracking captures every attributable event directly from your server  not the customer's browser.</p>
+          <p class="step-p">This foundational layer recovers the signal loss caused by Apple's ITP, iOS 17+ Link Tracking Protection, and Google's Consent Mode v2  giving your attribution model a complete picture of every customer touchpoint, from first click to purchase confirmation.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Server-Side CAPI Integration</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>30–40% Signal Recovery</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Privacy-Native Architecture</span>
+          </div>
+        </div>
+        <div class="step-img"><img src="true7.jpg" alt="Server-Side Signal Capture" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"></div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-img"><img src="true8.jpg" alt="Noise Filtration and Return Weighting" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"></div>
+        <div>
+          <div class="step-num">Phase 02 · Filter</div>
+          <h3 class="step-h3">Eliminate Irrelevant or Low-Quality Data  Reduce Noise</h3>
+          <p class="step-p">The Return-Weighted Signal Recalibrator (RWSR) uses machine learning to identify and "fingerprint" patterns of high-return ad traffic. Campaigns that appear to have a 4x ROAS on your platform dashboard are evaluated against SKU-level return data  separating genuine profitable customers from "serial returners" who erode your margins.</p>
+          <p class="step-p">Attribution is held in a "provisional state" during the 14–30 day UK statutory return window. When a return label is scanned by Royal Mail or Evri, the attributed revenue is automatically clawed back  ensuring your bidding signals are never inflated by orders that will ultimately reduce your net margin to negative.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Return-Aware Attribution</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Provisional Revenue State</span>
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>SKU-Level Return Forensics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 03 · Detect</div>
+          <h3 class="step-h3">Identify Meaningful Trends, Patterns &amp; Anomalies</h3>
+          <p class="step-p">The Signal Recovery Forensics Engine (SRFE) continuously analyses the delta between server-side logs and browser-side pixel data to detect exactly where your tracking breaks down. It identifies "Profit DNA" patterns  the specific campaign chains, audience segments, and creative combinations that consistently drive profitable, non-returned purchases.</p>
+          <p class="step-p">The AI Post-Purchase Conversation Agent simultaneously captures qualitative "ground truth" from customers, encoding Dark Social signals (TikTok, Instagram, WhatsApp) that no pixel can track. Cross-device research journeys involving 50+ touchpoints are mapped and attributed with a depth that cookies alone cannot replicate.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Dark Funnel Detection</span>
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Pattern Recognition AI</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Anomaly Early Warning</span>
+          </div>
+        </div>
+        <div class="step-img"><img src="true9.jpg" alt="Pattern Detection and Dark Funnel Analysis" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"></div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-img"><img src="true10.jpg" alt="Generate Insights P&L Intelligence" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"></div>
+        <div>
+          <div class="step-num">Phase 04 · Generate Insights</div>
+          <h3 class="step-h3">Convert Signals into Clear, Actionable Financial Intelligence</h3>
+          <p class="step-p">TrueSignal's Diagnostic-Learning Memory generates comprehensive reports linking specific ad creative interventions to financial P&amp;L impact. Instead of passive data, you receive active intelligence: "This TikTok campaign generated high-volume traffic but resulted in a 40% return rate on your denim line  de-scale before it drains cash reserves."</p>
+          <p class="step-p">The Live Ad-Level P&amp;L Dashboard delivers your True ROAS inclusive of COGS, shipping, return processing costs, and refunds at every campaign, ad set, and creative level. The 4.3 hours per week UK managers waste manually reconciling Shopify reports with Ad Manager data is eliminated entirely through automated signal reconciliation.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Real-Time P&amp;L Intelligence</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Causal Attribution Logic</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Actionable Recommendations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 05 · Enable Decisions</div>
+          <h3 class="step-h3">Drive Faster, Smarter Decisions and Better Business Outcomes</h3>
+          <p class="step-p">The "Profit-Weighted Workflow Evolution" automatically prioritises ad creative and audience segments that yield higher Net-LTV (Lifetime Value minus Returns) for budget allocation. Your media buyers receive automated recommendations grounded in bank-settled revenue  not vanity dashboard metrics that mask the true cost of your return rate.</p>
+          <p class="step-p">With the Global Signal Network (GSN), your brand benchmarks against anonymised regional industry standards. A sustainable fashion brand in London can compare its Net-ROAS against the top-performing UK fashion segment  accessing the same strategic intelligence as global enterprise retailers without the six-figure consultancy cost.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Profit-First Budget Allocation</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Automated Scaling Logic</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>GSN Benchmarking Access</span>
+          </div>
+        </div>
+        <div class="step-img"><img src="true11.jpg" alt="Enable Decisions and Budget Allocation" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"></div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-img"><img src="true12.jpg" alt="Audit Ready Reporting" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"></div>
+        <div>
+          <div class="step-num">Phase 06 · Report</div>
+          <h3 class="step-h3">Audit-Ready Reporting  From Attribution Data to Regulatory Confidence</h3>
+          <p class="step-p">Every insight is delivered as a structured, exportable "Attribution DNA" report  not raw data. Reports include tracked conversion recovery rates, Net-ROAS by campaign, return-propensity scores by audience segment, signal recovery metrics, and AI-derived qualitative insights  all aligned with UK GDPR and Consent Mode v2 compliance requirements for the ICO and UK Data Use and Access Act (2025).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>UK GDPR Aligned Reports</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>ICO Audit-Ready Records</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Investor-Grade P&amp;L Data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRICING PAGE -->
+<div class="page" id="page-pricing">
+  <section style="background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 50%,#C8D8F088 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Pricing</div>
+      <h2 class="section-h2 dark">SME-Optimised. ROI-Linked.<br><span style="color:var(--accent-dim);">Profit Intelligence at Every E-commerce Scale.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:600px;">Tiered SaaS subscriptions starting from £50/month with no long-term lock-in. One-time Secure Connector setup fee includes full GTM server-side configuration and UK logistics webhook integration with Royal Mail and Evri.</p>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Tiered Subscription Structure</div>
+      <h2 class="section-h2 dark">Choose Your Attribution Tier</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Tier 01</div>
+          <div class="price-name">Starter Signal</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Solo founders &amp; Boutique D2C brands · Single-channel</p>
+          <div class="price-num">£50<span>/mo</span></div>
+          <div class="price-period">Monthly · Cancel Anytime</div>
+          <div class="price-rule"></div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Server-side CAPI tracking &amp; signal recovery</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Basic net-revenue dashboard (single channel)</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Provisional ROAS methodology  return-aware</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>UK GDPR / Consent Mode v2 compliance built-in</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Email support</div>
+          <br>
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Get Started →</button>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">Most Popular · Core D2C</div>
+          <div class="price-tier">Tier 02</div>
+          <div class="price-name">Professional Profit</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">High-volume Fashion &amp; Beauty brands · Multi-channel</p>
+          <div class="price-num">£150<span>/mo</span></div>
+          <div class="price-period">Monthly · Cancel Anytime</div>
+          <div class="price-rule"></div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>All Starter Signal capabilities included</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>AI Post-Purchase Conversation Agent (APCA)</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>SKU-level return forensics &amp; RWSR engine</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Multi-channel attribution (Meta + Google + TikTok)</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Live Ad-Level P&amp;L Dashboard (inc. COGS)</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Priority email &amp; chat support</div>
+          <br>
+          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Book a Demo →</button>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Tier 03</div>
+          <div class="price-name">Enterprise Equity</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Multi-store groups &amp; Scale-ups · Full forensic governance</p>
+          <div class="price-num">£300<span>/mo</span></div>
+          <div class="price-period">Monthly · Cancel Anytime</div>
+          <div class="price-rule"></div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>All Professional Profit capabilities included</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Custom return webhooks (Royal Mail/Evri/DPD)</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Multi-store aggregation &amp; cross-brand reporting</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Global Signal Network (GSN) benchmarking access</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Signal Equity &amp; Profit DNA analytics suite</div>
+          <div class="price-feature"><i class="fas fa-check-circle"></i>Dedicated account manager &amp; priority support</div>
+          <br>
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Get Started →</button>
+        </div>
+      </div>
+      <div style="margin-top:40px;">
+        <div class="label-tag">One-Time Setup Services</div>
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:8px;">Onboarding &amp; Professional Services</h3>
+        <div class="section-divider divider-blue" style="margin-bottom:28px;"></div>
+        <div class="one-time-grid">
+          <div class="price-card" style="padding:28px;">
+            <div class="price-tier">Setup Service</div>
+            <div class="price-name" style="font-size:18px;">Secure Connector Setup</div>
+            <div class="price-num" style="font-size:32px;">£600<span style="font-size:14px;"> one-time</span></div>
+            <div class="price-rule"></div>
+            <div class="price-feature"><i class="fas fa-check-circle"></i>GTM server-side configuration &amp; calibration</div>
+            <div class="price-feature"><i class="fas fa-check-circle"></i>Meta CAPI &amp; Google server-side GTM setup</div>
+            <div class="price-feature"><i class="fas fa-check-circle"></i>Royal Mail / Evri logistics webhook integration</div>
+          </div>
+          <div class="price-card" style="padding:28px;">
+            <div class="price-tier">Professional Service</div>
+            <div class="price-name" style="font-size:18px;">Growth Intelligence Audit</div>
+            <div class="price-num" style="font-size:32px;">£500<span style="font-size:14px;"> per audit</span></div>
+            <div class="price-rule"></div>
+            <div class="price-feature"><i class="fas fa-check-circle"></i>Custom "Profit DNA" audit of legacy ad accounts</div>
+            <div class="price-feature"><i class="fas fa-check-circle"></i>Team-wide attribution training &amp; workshops</div>
+            <div class="price-feature"><i class="fas fa-check-circle"></i>Strategic "Scaling Logic" implementation guide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FAQ PAGE -->
+<div class="page" id="page-faq">
+  <section style="background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 60%,#C8D8F088 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">FAQ</div>
+      <h2 class="section-h2 dark">Frequently Asked Questions</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:600px;">Everything you need to know about TrueSignal and what profit-first attribution means for your e-commerce brand's growth, margin protection, and regulatory compliance in the UK.</p>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container" style="max-width:840px;">
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is TrueSignal and who is it for?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-a">TrueSignal is an AI-powered, profit-centric marketing attribution and financial intelligence platform designed for UK-based D2C (Direct-to-Consumer) e-commerce brands  particularly in fashion, beauty, and electronics. It replaces fragmented ad-platform dashboards, static surveys, and browser-side pixel tracking with a unified "Conversion-to-Contribution" platform that links every ad pound to bank-settled net revenue  after returns, COGS, and shipping are deducted. Built for UK SMEs managing £5k–£100k/month in ad spend, it provides enterprise-grade attribution without the six-figure consultancy cost.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is the "Attribution Intelligence Gap" and why does it matter?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-a">The "Attribution Intelligence Gap" is the critical disconnect between what ad platforms report and what actually appears in your bank account. Standard browser-based tracking now misses 30–40% of all conversions due to Apple's ITP, iOS 17+ Link Tracking Protection, and Google's Consent Mode v2. Meanwhile, traditional attribution models report success the moment a customer hits the "Thank You" page  completely ignoring the 20–35% return rate that typically follows in UK fashion and beauty. This costs UK brands an estimated £3.5 billion in wasted ad spend annually. TrueSignal bridges this gap by recovering lost signal and holding attribution in a provisional state until the UK statutory return window closes.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>How is TrueSignal different from Triple Whale or GA4?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-a">Triple Whale and similar tools track the "Checkout"  what you sold. TrueSignal tracks your "Profit DNA"  what you kept. While Triple Whale provides excellent Shopify-native dashboards, it lacks deep, automated "Net-Profit Forensics" to reconcile ad spend with bank-settled revenue after returns. GA4, meanwhile, is increasingly crippled by browser-side signal loss and requires complex technical setup beyond the reach of most UK SMEs. TrueSignal is the only platform that combines server-side CAPI, return-webhook reconciliation, and LLM-powered qualitative interviews into one SME-optimised platform built specifically for the UK D2C market.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is the AI Post-Purchase Conversation Agent?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-a">The AI Post-Purchase Conversation Agent (APCA) is an LLM-powered natural language interface that replaces static "How did you hear about us?" surveys  which suffer from &lt;5% response rates. After checkout, the APCA engages customers in a 60–90 second natural language conversation, capturing "ground truth" data about their purchase journey (e.g., "I saw it on a TikTok creator's WhatsApp story but bought it on my laptop three days later"). This achieves 3–5x higher engagement than traditional surveys and is automatically encoded into the attribution model, filling the Dark Social and cross-device gaps that pixels cannot track.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>How does TrueSignal handle UK returns and the "Returns Mirage"?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-a">The "Returns Mirage" occurs when marketing teams scale campaigns based on gross checkout revenue while ignoring the 20–35% return rate typical in UK fashion. Standard attribution tools treat a £100 sale that is returned the next day the same as a £100 sale that is kept. TrueSignal's Net-Profit Signal Validation (NPSV) engine holds every attribution event in a "provisional state" during the 14–30 day UK statutory return window. The moment a return label is scanned by Royal Mail or Evri, the attributed revenue is automatically clawed back  ensuring every scaling decision is based on locked-in, non-returnable net revenue rather than vanity gross checkout figures.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>Is TrueSignal compliant with UK GDPR and Consent Mode v2?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-a">Yes  compliance is foundational to TrueSignal's architecture, not an afterthought. The platform uses server-to-server data pipelines rather than browser-side cookies, ensuring full compliance with ICO guidance, UK GDPR, and Google's Consent Mode v2. The AI Conversation Agent captures explicit customer consent for qualitative data processing, and all personally identifiable information (PII) is hashed before transmission. TrueSignal is also designed to align with the UK's Data Use and Access Act (2025), providing brands with audit-ready forensic reporting that demonstrates legitimate business outcomes rather than unauthorised tracking practices.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What does TrueSignal cost and what setup is required?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-a">TrueSignal SaaS subscriptions start at £50/month (Starter Signal) for basic server-side tracking, £150/month (Professional Profit) for multi-channel attribution with the AI Conversation Agent, and £300/month (Enterprise Equity) for multi-store groups with full GSN benchmarking access. A one-time Secure Connector Setup fee of £600 covers GTM server-side configuration, Meta CAPI integration, and Royal Mail/Evri logistics webhook setup. The platform is designed for UK SMEs managing £5k–£100k/month in ad spend, with ROI typically visible within the first 12-week pilot through improved signal recovery and reduced wasted spend on high-return campaigns.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <section style="background:linear-gradient(140deg,#E8EEF8 0%,#D8E3F5 50%,#C8D8F088 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Contact &amp; Demo</div>
+      <h2 class="section-h2 dark">See TrueSignal in Action.<br><span style="color:var(--accent-dim);">Book Your Attribution Demo Today.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:600px;">Our personalised demos show how TrueSignal recovers your lost conversion signal, reconciles ad spend against net revenue post-returns, and deploys the AI Conversation Agent for your specific e-commerce brand  using realistic D2C scenarios from UK fashion, beauty, and electronics sectors.</p>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-form">
+          <h3>Book Your Platform Demo</h3>
+          <p>Fill in your details and the TrueSignal team will contact you within 24 hours to arrange your personalised profit attribution demo.</p>
+          <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" placeholder="your@brand.co.uk"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+44 7XXX XXXXXX"></div>
+          <div class="form-group"><label>Brand / Company Name</label><input type="text" placeholder="Your D2C brand or agency name"></div>
+          <div class="form-group"><label>E-commerce Sector</label>
+            <select>
+              <option>Fashion &amp; Apparel</option>
+              <option>Health &amp; Beauty</option>
+              <option>Electronics</option>
+              <option>Subscription Boxes</option>
+              <option>Home &amp; Living</option>
+              <option>Other D2C Brand</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Monthly Ad Spend &amp; Current Attribution Challenges</label><textarea placeholder="Tell us about your monthly ad spend, current attribution tools (e.g., Triple Whale, GA4), and the main signal loss or return-rate challenges you face..."></textarea></div>
+          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="alert('Demo request submitted! The TrueSignal team will contact you within 24 hours.')">Request Demo →</button>
+        </div>
+        <div class="contact-info">
+          <h3>Why Book a Demo?</h3>
+          <p>Our demos are personalised to your brand and ad-spend profile. We walk through how TrueSignal recovers your lost conversion signal via server-side CAPI, demonstrates the Net-Profit Attribution Engine in action with real return scenarios, shows the AI Conversation Agent capturing Dark Social qualitative data, and explains how our Live P&amp;L Dashboard eliminates the weekly manual reconciliation burden  all tailored to your specific e-commerce sector and UK market challenges.</p>
+          <div class="contact-detail"><div class="icon"><i class="fas fa-envelope"></i></div><div class="text"><strong>Email Us</strong><span>truesignalsolutionsuk@outlook.com</span></div></div>
+          <div class="contact-detail"><div class="icon"><i class="fas fa-phone"></i></div><div class="text"><strong>Phone</strong><span>Ashutosh Tiwari · Founder &amp; CEO</span></div></div>
+          <div class="contact-detail"><div class="icon"><i class="fas fa-map-marker-alt"></i></div><div class="text"><strong>UK Headquarters</strong><span>London, United Kingdom</span></div></div>
+          <div class="contact-detail"><div class="icon"><i class="fas fa-clock"></i></div><div class="text"><strong>Response Time</strong><span>Within 24 hours · Mon–Fri 9am–6pm GMT</span></div></div>
+          <div class="contact-detail"><div class="icon"><i class="fas fa-shield-alt"></i></div><div class="text"><strong>Data Privacy</strong><span>UK GDPR Compliant · ICO Registered · All data secured</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">TrueSignal<span>™</span></div>
+        <p class="footer-desc">The UK's AI-powered profit-centric marketing attribution platform  combining server-side signal recovery, return-weighted attribution, and LLM-powered qualitative intelligence into one closed-loop "Conversion-to-Contribution" system built for UK D2C SME founders. Cut the Noise. Find the Signal. Act with Clarity.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">UK Innovation</span>
+          <span class="footer-badge">Privacy-Native</span>
+          <span class="footer-badge">GDPR Compliant</span>
+          <span class="footer-badge">SME-Focused</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Net-Profit Attribution (NPSV)</a>
+          <a onclick="showPage('platform')">AI Conversation Agent (APCA)</a>
+          <a onclick="showPage('platform')">Signal Recovery Engine (SRFE)</a>
+          <a onclick="showPage('platform')">Return-Weighted Recalibrator</a>
+          <a onclick="showPage('platform')">Live Ad-Level P&amp;L Dashboard</a>
+          <a onclick="showPage('platform')">Global Signal Network (GSN)</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-col">
+          <a onclick="showPage('about')">About TrueSignal</a>
+          <a onclick="showPage('about')">Ashutosh Tiwari · Founder</a>
+          <a onclick="showPage('process')">How It Works</a>
+          <a onclick="showPage('faq')">FAQ</a>
+          <a onclick="showPage('market')">Market Analysis</a>
+          <a onclick="showPage('pricing')">Pricing &amp; Plans</a>
+          <a onclick="showPage('contact')">Request a Demo</a>
+          <a onclick="showPage('contact')">UK Pilot Programme</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Fashion &amp; Apparel D2C</a>
+          <a onclick="showPage('platform')">Health &amp; Beauty Brands</a>
+          <a onclick="showPage('platform')">Electronics &amp; Tech D2C</a>
+          <a onclick="showPage('platform')">Performance Marketing Agencies</a>
+          <a onclick="showPage('pricing')">Starter Signal · £50/mo</a>
+          <a onclick="showPage('pricing')">Professional Profit · £150/mo</a>
+          <a onclick="showPage('pricing')">Enterprise Equity · £300/mo</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 <span>TrueSignal™</span> · London, United Kingdom · UK GDPR Compliant · Founded by Ashutosh Tiwari</p>
+      <div class="footer-bottom-links">
+        <a onclick="showPage('contact')">Privacy Policy</a>
+        <a onclick="showPage('contact')">Terms of Service</a>
+        <a onclick="showPage('contact')">Confidential Business Plan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);if(pg){pg.classList.add('active');}
+  const btn=document.getElementById('nav-'+name);if(btn){btn.classList.add('active');}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='market'&&!window.marketChartsLoaded){initMarketCharts();window.marketChartsLoaded=true;}
+}
+function toggleCard(btn){
+  const card=btn.closest('.platform-card');card.classList.toggle('open');
+  btn.innerHTML=card.classList.contains('open')?'Show Less':'Learn More';
+}
+function toggleFAQ(el){el.parentElement.classList.toggle('open');}
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+const CYN='rgba(0,158,200,1)',CYN2='rgba(0,158,200,0.75)',CYN3='rgba(0,158,200,0.35)';
+const PRP='rgba(123,47,255,0.9)',PRP2='rgba(123,47,255,0.55)';
+const GRID='rgba(0,201,255,0.08)',MUTED='rgba(13,32,69,0.8)';
+Chart.defaults.font.family="'IBM Plex Mono',monospace";
+Chart.defaults.font.size=11;Chart.defaults.color=MUTED;
+
+function initMarketCharts(){
+  new Chart(document.getElementById('chartSector').getContext('2d'),{
+    type:'bar',
+    data:{labels:['Fashion & Apparel','Health & Beauty','Electronics','Subscription Boxes','Home & Living'],
+    datasets:[{label:'UK D2C Brands (Est.)',data:[2700,1650,925,720,480],backgroundColor:[CYN,CYN2,CYN3,PRP,PRP2],borderRadius:6,barPercentage:0.6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+' brands'}}}}
+  });
+  new Chart(document.getElementById('chartRootCause').getContext('2d'),{
+    type:'doughnut',
+    data:{labels:['Data Gap vs Ad Platform (78%)','No Return-Level Tracking (62%)','Signal Decay / Cookie Loss (54%)','High CAC with Low Net-ROAS (48%)','No Qualitative Ground Truth (41%)'],
+    datasets:[{data:[78,62,54,48,41],backgroundColor:[CYN,CYN2,CYN3,PRP,PRP2],borderColor:['rgba(0,158,200,0.9)','rgba(0,158,200,0.7)','rgba(0,158,200,0.4)','rgba(123,47,255,0.9)','rgba(123,47,255,0.5)'],borderWidth:1.5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:10,font:{size:10}}}}}
+  });
+  new Chart(document.getElementById('chartRadar').getContext('2d'),{
+    type:'radar',
+    data:{labels:['Net-Profit Attribution','Server-Side Recovery','AI Qualitative Data','Return Forensics','Privacy Compliance','UK SME Affordability'],
+    datasets:[
+      {label:'TrueSignal',data:[5,5,5,5,5,5],backgroundColor:'rgba(0,201,255,0.1)',borderColor:CYN,borderWidth:2,pointBackgroundColor:CYN},
+      {label:'Triple Whale',data:[2,3,1,1,2,3],backgroundColor:'rgba(123,47,255,0.05)',borderColor:PRP2,borderWidth:1.5,pointBackgroundColor:PRP2},
+      {label:'Meta/Google Ads',data:[1,1,1,1,2,5],backgroundColor:'rgba(0,158,200,0.04)',borderColor:CYN3,borderWidth:1.5,pointBackgroundColor:CYN3},
+      {label:'GA4/Mixpanel',data:[1,2,1,1,2,2],backgroundColor:'rgba(123,47,255,0.03)',borderColor:PRP,borderWidth:1.5,pointBackgroundColor:PRP}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{r:{backgroundColor:'rgba(0,201,255,0.01)',grid:{color:GRID},pointLabels:{color:MUTED,font:{size:10}},ticks:{display:false},min:0,max:5}}}
+  });
+  new Chart(document.getElementById('chartGrowth').getContext('2d'),{
+    type:'bar',
+    data:{labels:['2024','2025','2026','2027','2028','2029','2030','2032'],
+    datasets:[
+      {label:'Global Attribution Market (USD B)',data:[4.2,4.9,5.7,6.7,7.8,9.0,10.5,13.8],backgroundColor:CYN2,borderRadius:5,barPercentage:0.55},
+      {type:'line',label:'UK D2C Profit-Attribution Adoption %',data:[null,6,12,20,30,44,58,78],borderColor:PRP,borderWidth:2,yAxisID:'y2',tension:0.4,pointBackgroundColor:PRP,fill:false}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:12,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'$'+v+'B'}},y2:{position:'right',grid:{display:false},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+  new Chart(document.getElementById('chartPerf').getContext('2d'),{
+    type:'bar',
+    data:{labels:['Net-Profit Attribution','Server-Side Recovery','AI Qualitative Agent','Return Forensics','Privacy Compliance','UK Market Fit'],
+    datasets:[
+      {label:'TrueSignal',data:[96,94,98,95,97,99],backgroundColor:CYN2,borderRadius:5,barPercentage:0.35},
+      {label:'Existing Solutions Average',data:[10,42,5,8,38,20],backgroundColor:PRP2,borderRadius:5,barPercentage:0.35}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED,font:{size:9}}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+' pts'}}}}
+  });
+}
+</script>
+</body>
+</html>
